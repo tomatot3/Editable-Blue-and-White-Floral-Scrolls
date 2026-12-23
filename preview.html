@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青花缠枝边饰 · 侧枝组替换</title>
+<style>
+:root{--ink:#172c4b;--sub:#51647d;--blue:#164b98;--rule:#ced9ea}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f7f9fc;font-family:Arial,"Microsoft YaHei",sans-serif;line-height:1.65}
+main{max-width:1180px;width:94%;margin:0 auto;padding:24px 0 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header span{font-weight:700;color:var(--blue);font-size:12px;letter-spacing:1.3px}
+button{font:inherit;font-size:13px;background:none;border:1px solid var(--rule);border-radius:6px;color:var(--blue);padding:5px 13px;cursor:pointer}
+button:hover,button:focus-visible{background:#e7effc}
+h1{margin:10px 0 3px;font-family:Georgia,"Songti SC",SimSun,serif;font-size:clamp(25px,2.4vw,32px)}
+p{font-size:15px;color:var(--sub);margin:2px 0 16px}
+section{background:white;border-block:1px solid var(--rule);padding:15px 20px 10px}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+figure{margin:0;min-width:0}
+figcaption{font-size:15px;font-weight:bold;color:var(--blue);text-align:center;padding:0 0 4px}
+a{color:var(--blue);text-underline-offset:3px}
+img{display:block;width:100%;height:auto}
+.comparison figure+figure{border-left:1px solid var(--rule);padding-left:12px;margin-left:-12px}
+h2{font-size:16px;margin:13px 0 8px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:#fff;padding:10px 18px 6px;border-block:1px solid var(--rule)}
+.strip figcaption{font-weight:400;color:var(--sub);font-size:14px}
+small{display:block;color:var(--sub);font-size:13px;margin:9px 0}
+nav{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;font-size:13px}
+@media(max-width:690px){.comparison,.strip{grid-template-columns:1fr;gap:13px}.comparison figure+figure{margin:0;padding:12px 0 0;border-left:0;border-top:1px solid var(--rule)}main{padding:14px 0}header span{font-size:10px}section,.strip{padding:10px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>BLUE AND WHITE &nbsp; / &nbsp; FLORAL SCROLLS</span><button id="lang" type="button">English</button></header>
+<h1 data-en="Changing the side branches of a peony scroll">青花缠枝牡丹边饰的侧枝组替换</h1>
+<p data-en="The vine and flowers keep their positions. Below each crest, a hanging leaf gives way to a curled shoot between the blooms.">保留主藤、承花枝和花位，替换波峰处的侧枝组。重绘后，原来下垂的长叶换成了向花间伸展的卷叶。</p>
+<section class="comparison">
+<figure><figcaption data-en="Original layout">调整前</figcaption><a href="examples/before/generated.png"><img src="examples/before/generated.png" width="1024" height="416" alt="Original generated border"></a></figure>
+<figure><figcaption data-en="Edited layout">调整后</figcaption><a href="examples/after/generated.png"><img src="examples/after/generated.png" width="1024" height="416" alt="Generated border after the branch edit"></a></figure>
+</section>
+<h2 data-en="The path map changes. The flower map is shared by both layouts.">替换侧枝组只改变路径图，两次生成共用同一幅花位图。</h2>
+<div class="strip">
+<figure><figcaption data-en="Original path map">原路径图</figcaption><a href="examples/before/path.png"><img src="examples/before/path.png" width="1024" height="416" alt="Original path map"></a></figure>
+<figure><figcaption data-en="Edited path map">调整后的路径图</figcaption><a href="examples/after/path.png"><img src="examples/after/path.png" width="1024" height="416" alt="Edited path map"></a></figure>
+<figure><figcaption data-en="Flower map">花位图</figcaption><a href="examples/after/flower.png"><img src="examples/after/flower.png" width="1024" height="416" alt="Shared flower map"></a></figure>
+</div>
+<small data-en="The green supporting stems appear in both maps. Each border was generated from its two maps with the same prompt and seed. Select an image for the original size.">两类条件图中的绿色曲线都表示承花枝。两次生成采用相同的文字提示与随机种子。点击图片查看原图。</small>
+<nav><a data-en="Original SVG" href="examples/before/layout.svg">调整前骨架 SVG</a><a data-en="Edited SVG" href="examples/after/layout.svg">调整后骨架 SVG</a><a data-en="Instructions" href="开始使用.md" id="guide">使用说明</a></nav>
+</main>
+<script>
+const b=document.querySelector("#lang"), els=[...document.querySelectorAll("[data-en]")];
+els.forEach(el=>el.dataset.zh=el.textContent);
+function show(en){
+ document.documentElement.lang=en?"en":"zh-Hans";
+ els.forEach(el=>el.textContent=en?el.dataset.en:el.dataset.zh);
+ document.title=document.querySelector("h1").textContent;
+ document.querySelector("#guide").href=en?"README.md":"开始使用.md";
+ b.textContent=en?"中文":"English";
+}
+b.onclick=()=>show(document.documentElement.lang!=="en"); show(!navigator.language.toLowerCase().startsWith("zh"));
+</script>
+</body>
+</html>

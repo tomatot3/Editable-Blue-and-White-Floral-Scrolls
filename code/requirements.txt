@@ -1,0 +1,6 @@
+numpy>=1.26
+Pillow>=9.4
+PyMuPDF>=1.26
+PyYAML>=6
+scipy>=1.11
+safetensors>=0.5

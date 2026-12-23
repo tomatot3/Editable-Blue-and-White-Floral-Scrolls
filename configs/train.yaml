@@ -1,0 +1,67 @@
+job: extension
+config:
+  name: blue_scroll
+  process:
+  - type: sd_trainer
+    device: cuda:0
+    training_folder: outputs/training
+    network:
+      type: lora
+      linear: 16
+      linear_alpha: 16
+      transformer_only: true
+    save:
+      dtype: bf16
+      save_every: 1500
+      max_step_saves_to_keep: 1
+      push_to_hub: false
+    datasets:
+    - folder_path: data/train/target
+      caption_ext: txt
+      caption_dropout_rate: 0.0
+      shuffle_tokens: false
+      resolution:
+      - 1024
+      scale: 1.0
+      buckets: true
+      bucket_tolerance: 16
+      full_size_control_images: true
+      random_crop: false
+      random_scale: false
+      flip_x: false
+      flip_y: false
+      cache_latents_to_disk: true
+      cache_tensors_to_disk: false
+      control_path:
+      - data/train/path
+      - data/train/flower
+    train:
+      batch_size: 4
+      gradient_accumulation: 1
+      gradient_accumulation_steps: 1
+      steps: 1500
+      train_unet: true
+      train_text_encoder: false
+      gradient_checkpointing: true
+      noise_scheduler: flowmatch
+      optimizer: adamw
+      lr_scheduler: constant
+      lr: 0.0001
+      dtype: bf16
+      max_grad_norm: 1.0
+      cache_text_embeddings: true
+      disable_sampling: true
+    model:
+      name_or_path: FLUX.2-klein-base-4B
+      arch: flux2_klein_4b
+      dtype: bf16
+      quantize: false
+      quantize_te: false
+      low_vram: true
+      model_kwargs:
+        match_target_res: false
+    sample:
+      samples: []
+meta:
+  name: '[name]'
+  version: '1.0'
